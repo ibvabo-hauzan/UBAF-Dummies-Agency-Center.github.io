@@ -22,3 +22,6 @@ function rainbowMode(){
         document.getElementById("rainbow-btn").className = "rainbow-off"
     }
 }
+function submitSecurity(){
+    
+}

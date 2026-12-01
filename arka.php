@@ -1,15 +1,23 @@
+<?php
+require 'config.php';
+
+if (empty($_SESSION['logged_in'])) {
+    header('Location: index.html');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UBAF Dummies Agency Center</title>
+    <link rel="icon" href="./img/UBAF.png" type="image/png">
     <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css" integrity="sha512-t7Few9xlddEmgd3oKZQahkNI4dS6l80+eGEzFQiqtyVYdvcSG2D3Iub77R20BdotfRPA9caaRkg1tyaJiPmO0g==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
-
     <nav class="navbar topbar px-4 sticky-top">
         <div class="d-flex gap-2">
             <img src="./img/UBAF.png" alt="" class="nav-avatar">
@@ -17,45 +25,53 @@
                 <span class="brand-light">UBAF</span> Dummies Agency Center
             </span>
         </div>
-        <div class="admin-profile">
-            <h6>Made by</h6>
-            <div>
-                <span>Ibvabo AK47</span>
-                <small>Operator</small>
+        <div class="d-flex gap-5">
+            <div class="nav-profile">
+                <img src="./img/<?php echo htmlspecialchars($_SESSION['username']); ?>.jpg" alt="" class="nav-avatar">
+                <div>
+                    <span><?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                    <small><a href="logout.php">Logout</a></small>
+                </div>
             </div>
-            <img src="./img/Hauzan.jpg" alt="HA" class="nav-avatar">
+            <div class="nav-profile">
+                <div>
+                    <span>Ibvabo AK47</span>
+                    <small>Operator</small>
+                </div>
+                <img src="./img/Hauzan.jpg" alt="HA" class="nav-avatar">
+            </div>
         </div>
     </nav>
     
-    <div class="row text-white">
+    <div class="row text-white wrapper">
         
         <aside class="sidebar col-lg-2 p-4">
             <h4 class="menu-label">Menu</h4>
-            <a href="index.html" class="menu-link nav-btn"><i class="bi bi-house-door"></i> Home</a>
-            <a href="about.html" class="menu-link nav-btn"><i class="bi bi-search"></i> About</a>
+            <a href="home.php" class="menu-link nav-btn"><i class="bi bi-house-door"></i> Home</a>
+            <a href="about.php" class="menu-link nav-btn"><i class="bi bi-search"></i> About</a>
+            <a href="badge.php" class="menu-link nav-btn"><i class="bi bi-trophy"></i> Badges</a>
             <div class="accordion accordion-flush" id="accordionExample">
                 <div class="accordion-item nav-accordion">
                     <h2 class="accordion-header" id="headingOne">
-                        <a href="members.html">
-                            <button class="accordion-button nav-accordion accordion-btn text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNav" aria-expanded="true" aria-controls="collapseNav">
-                                <i class="bi bi-people nav-btn"></i> Members
-                            </button>
-                        </a>
+                        <button class="accordion-button nav-accordion accordion-btn text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNav" aria-expanded="true" aria-controls="collapseNav">
+                            <i class="bi bi-people nav-btn"></i> Members
+                        </button>
                     </h2>
                     <div id="collapseNav" class="accordion-collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
                         <div class="accordion-body nav-accordion d-flex flex-column">
                             <h5>X RPL A</h5>
-                            <a href="hauzan.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Hauzan <span class="badge badge-ope">Oper...</span></a>
-                            <a href="sajid.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Sajid <span class="badge badge-big">Biggest ...</span></a>
+                            <a href="hauzan.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Hauzan <span class="badge badge-ope">Operator</span></a>
+                            <a href="sajid.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Sajid <span class="badge badge-big">Biggest One</span></a>
                             <h5 class="mt-3">X RPL B</h5>
-                            <a href="arka.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Arka <span class="badge badge-gla">Glass.........</span></a>
-                            <a href="fathan.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Fathan <span class="badge badge-str">Street...</span></a>
-                            <a href="ihsan.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Ihsan <span class="badge badge-ill">Illustrat...</span></a>
-                            <a href="mikail.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Mikail <span class="badge badge-ceo">CEO........</span></a>
+                            <a href="#" class="menu-link active nav-btn"><i class="bi bi-person"></i> Arka <span class="badge badge-gla">Glass</span></a>
+                            <a href="fathan.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Fathan <span class="badge badge-str">Street Fight</span></a>
+                            <a href="ihsan.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Ihsan <span class="badge badge-ill">Illustrator</span></a>
+                            <a href="mikhail.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Mikhail <span class="badge badge-ceo">CEO</span></a>
                             <h5 class="mt-3">X RPL C</h5>
-                            <a href="adib.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Adib <span class="badge badge-sma">Smartes...</span></a>
-                            <a href="#" class="menu-link active nav-btn"><i class="bi bi-person"></i> Nadhif <span class="badge badge-ai">AI En...</span></a>
-                            <a href="rafi.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Rafi <span class="badge badge-bla">Black Sile...</span></a>
+                            <a href="adib.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Adib <span class="badge badge-sma">Smartest Stupid</span></a>
+                            <a href="nadhif.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Nadhif <span class="badge badge-ai">AI Engineer</span></a>
+                            <a href="raffi.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Raffi <span class="badge badge-bla">Black Silence</span></a>
+                            <a href="members.php" class="menu-link nav-btn"><i class="bi bi-three-dots"></i> More</a>
                         </div>
                     </div>
                 </div>
@@ -67,23 +83,23 @@
                 <div class="d-flex justify-content-between gap-5">
                     <div class="d-flex flex-column justify-content-between">
                         <div>
-                            <h1>Nadhif <span class="badge badge-ai">AI Engineer</span></h1>
-                            <p>The newest member we have so far. Likes to make AI out of AI? That AI can make prompts like claude. Barely active at DAMN but still joins GOON, i might be the creator of this website but i don't know shit about AI, ask him i am just as confused as all of you.</p>
-                            <h6><span class="fst-italic fw-normal">"You cannot buy time."</span> -Muhammad Nadhif Hasan</h6>
+                            <h1>Arka <span class="badge badge-gla">Glass</span></h1>
+                            <p>The most active and not aggressive. The newest member we have so far. The Friendly and extroverted. Takes care of their boredom and has more ball knowledge then you'll ever need in this group.</p>
+                            <h6><span class="fst-italic fw-normal">"In order to die, you have to live first."</span> -Fakhriza Arkananta</h6>
                         </div>
                         <hr>
                         <div>
                             <h4>Data</h4>
                             <div class="d-flex">
                                 <div class="w-50">
-                                    <p><strong>Name:</strong> Muhammad Nadhif Hasan</p>
-                                    <p><strong>Class:</strong> X RPL C</p>
-                                    <p><strong>Dorm:</strong> 2.2</p>
+                                    <p><strong>Name:</strong> Fakhriza Arkananta</p>
+                                    <p><strong>Class:</strong> X RPL B</p>
+                                    <p><strong>Dorm:</strong> 3.7</p>
                                 </div>
                                 <div class="w-50">
-                                    <p><strong>Role:</strong> AI Engineer</p>
+                                    <p><strong>Role:</strong> Glass</p>
                                     <p><strong>Tag:</strong> idk</p>
-                                    <p><strong>Joined:</strong> 28 September 2026</p>
+                                    <p><strong>Joined:</strong> 13 November 2026</p>
                                 </div>
                             </div>
                         </div>
@@ -91,26 +107,27 @@
                         <div class="d-flex justify-content-between">
                             <div class="card strength-card">
                                 <h6>Strength</h6>
-                                <h5>Creates AI</h5>
-                                <p>Weirdly out of another AI and it functions like claude.</p>
+                                <h5>Good English</h5>
+                                <p>Speaks fluently and understands english the most.</p>
                             </div>
                             <div class="card weakness-card">
                                 <h6>Weakness</h6>
-                                <h5>idk</h5>
-                                <p>hu-uh do?</p>
+                                <h5>Roblox Filled</h5>
+                                <p>Might be too bored or lazy to do something and tends play roblox.</p>
                             </div>
                             <div class="card objective-card">
                                 <h6>Objective</h6>
-                                <h5>idk</h5>
-                                <p>hu-uh do?</p>
+                                <h5>Remove Boredom</h5>
+                                <p>Wants to fill the empty void in his heart, and have fun someway.</p>
                             </div>
                         </div>
                     </div>
                     <div class="side-banner in-card rounded-5 d-flex align-items-center">
-                        <img src="./img/Nadhif.jpg" alt="" class="rounded-5" width="400px" height="400px">
+                        <img src="./img/Arka.jpg" alt="" class="rounded-5" width="400px" height="400px">
                     </div>
                 </div>
             </div>
+            
             <div class="card p-4 mt-3">
                 <div class="card creations-table">
                     <div class="card-body">
@@ -161,27 +178,21 @@
 
     <div class="modal fade" id="linkModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
-            <div class="modal-content text-bg-dark">
+            <div class="modal-content in-card text-white">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Link Form</h5>
                     <button type="button" class="btn-close bg-danger" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <form action="https://formsubmit.co/ibvabohauzan@gmail.com" method="POST" class="panel text-center d-flex flex-column gap-4" id="idea-form">
-                        <div class="mb-3 d-flex justify-content-between gap-2">
-                            <div class="w-25">
-                                <label for="form-name" class="form-label">Name</label>
-                                <input type="text" class="form-control" name="Link Name" id="form-name" value="Nadhif" readonly>
-                            </div>
-                            <div class="w-75">
-                                <label for="form-name" class="form-label">Password</label>
-                                <input type="text" class="form-control" name="Password" id="form-pass" placeholder="Your Password"/>
-                            </div>
+                        <div class="mb-3">
+                            <label for="form-name" class="form-label">Name</label>
+                            <input type="text" class="form-control" name="Name" id="form-name" value="Arka" readonly>
                         </div>
                         <div class="mb-3 d-flex justify-content-between gap-2">
                             <div class="w-50">
-                                <label for="form-name" class="form-label">Link Name</label>
-                                <input type="text" class="form-control" name="Link Name" id="form-name" placeholder="Link Name"/>
+                                <label for="form-link" class="form-label">Link Name</label>
+                                <input type="text" class="form-control" name="Link Name" id="form-link" placeholder="Link Name"/>
                             </div>
                             <div class="w-50">
                                 <label for="form-type" class="form-label">Link Type</label>
@@ -199,11 +210,11 @@
                             <label for="form-idea" class="form-label">Link Address</label>
                             <input type="text" class="form-control" name="Idea" id="form-idea" placeholder="Your link"/>
                         </div>
+                        <div class="mb-3 d-flex justify-content-end gap-2">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
                     </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary">Submit</button>
                 </div>
             </div>
         </div>

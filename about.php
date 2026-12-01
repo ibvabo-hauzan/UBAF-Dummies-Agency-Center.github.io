@@ -1,15 +1,23 @@
+<?php
+require 'config.php';
+
+if (empty($_SESSION['logged_in'])) {
+    header('Location: index.html');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UBAF Dummies Agency Center</title>
+    <link rel="icon" href="./img/UBAF.png" type="image/png">
     <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css" integrity="sha512-t7Few9xlddEmgd3oKZQahkNI4dS6l80+eGEzFQiqtyVYdvcSG2D3Iub77R20BdotfRPA9caaRkg1tyaJiPmO0g==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
-
     <nav class="navbar topbar px-4 sticky-top">
         <div class="d-flex gap-2">
             <img src="./img/UBAF.png" alt="" class="nav-avatar">
@@ -17,45 +25,53 @@
                 <span class="brand-light">UBAF</span> Dummies Agency Center
             </span>
         </div>
-        <div class="admin-profile">
-            <h6>Made by</h6>
-            <div>
-                <span>Ibvabo AK47</span>
-                <small>Operator</small>
+        <div class="d-flex gap-5">
+            <div class="nav-profile">
+                <img src="./img/<?php echo htmlspecialchars($_SESSION['username']); ?>.jpg" alt="" class="nav-avatar">
+                <div>
+                    <span><?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                    <small><a href="logout.php">Logout</a></small>
+                </div>
             </div>
-            <img src="./img/Hauzan.jpg" alt="HA" class="nav-avatar">
+            <div class="nav-profile">
+                <div>
+                    <span>Ibvabo AK47</span>
+                    <small>Operator</small>
+                </div>
+                <img src="./img/Hauzan.jpg" alt="HA" class="nav-avatar">
+            </div>
         </div>
     </nav>
     
-    <div class="row text-white">
+    <div class="row text-white wrapper">
         
         <aside class="sidebar col-lg-2 p-4">
             <h4 class="menu-label">Menu</h4>
-            <a href="index.html" class="menu-link nav-btn"><i class="bi bi-house-door"></i> Home</a>
+            <a href="home.php" class="menu-link nav-btn"><i class="bi bi-house-door"></i> Home</a>
             <a href="#" class="menu-link active nav-btn"><i class="bi bi-search"></i> About</a>
+            <a href="badge.php" class="menu-link nav-btn"><i class="bi bi-trophy"></i> Badges</a>
             <div class="accordion accordion-flush" id="accordionExample">
                 <div class="accordion-item nav-accordion">
                     <h2 class="accordion-header" id="headingOne">
-                        <a href="members.html">
-                            <button class="accordion-button collapsed nav-accordion accordion-btn text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNav" aria-expanded="false" aria-controls="collapseNav">
-                                <i class="bi bi-people nav-btn"></i> Members
-                            </button>
-                        </a>
+                        <button class="accordion-button nav-accordion accordion-btn text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNav" aria-expanded="true" aria-controls="collapseNav">
+                            <i class="bi bi-people nav-btn"></i> Members
+                        </button>
                     </h2>
                     <div id="collapseNav" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
                         <div class="accordion-body nav-accordion d-flex flex-column">
                             <h5>X RPL A</h5>
-                            <a href="hauzan.html" class="menu-link nav-btn"><span class="badge badge-ope"><i class="bi bi-person"></i></span></i> Hauzan <span class="badge badge-ope">Oper...</span></a>
-                            <a href="sajid.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Sajid <span class="badge badge-big">Biggest ...</span></a>
+                            <a href="hauzan.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Hauzan <span class="badge badge-ope">Operator</span></a>
+                            <a href="sajid.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Sajid <span class="badge badge-big">Biggest One</span></a>
                             <h5 class="mt-3">X RPL B</h5>
-                            <a href="arka.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Arka <span class="badge badge-gla">Glass.........</span></a>
-                            <a href="fathan.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Fathan <span class="badge badge-str">Street...</span></a>
-                            <a href="ihsan.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Ihsan <span class="badge badge-ill">Illustrat...</span></a>
-                            <a href="mikail.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Mikail <span class="badge badge-ceo">CEO........</span></a>
+                            <a href="arka.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Arka <span class="badge badge-gla">Glass</span></a>
+                            <a href="fathan.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Fathan <span class="badge badge-str">Street Fight</span></a>
+                            <a href="ihsan.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Ihsan <span class="badge badge-ill">Illustrator</span></a>
+                            <a href="mikhail.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Mikhail <span class="badge badge-ceo">CEO</span></a>
                             <h5 class="mt-3">X RPL C</h5>
-                            <a href="adib.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Adib <span class="badge badge-sma">Smartes...</span></a>
-                            <a href="nadhif.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Nadhif <span class="badge badge-ai">AI En...</span></a>
-                            <a href="rafi.html" class="menu-link nav-btn"><i class="bi bi-person"></i> Rafi <span class="badge badge-bla">Black Sile...</span></a>
+                            <a href="adib.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Adib <span class="badge badge-sma">Smartest Stupid</span></a>
+                            <a href="nadhif.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Nadhif <span class="badge badge-ai">AI Engineer</span></a>
+                            <a href="raffi.php" class="menu-link nav-btn"><i class="bi bi-person"></i> Raffi <span class="badge badge-bla">Black Silence</span></a>
+                            <a href="members.php" class="menu-link nav-btn"><i class="bi bi-three-dots"></i> More</a>
                         </div>
                     </div>
                 </div>
@@ -64,17 +80,15 @@
         
         <main class="col-lg-10 mt-3">
             <div class="card p-4">
-                <div class="d-flex justify-content-between gap-5">
+                <div class="card in-card d-flex flex-row justify-content-between gap-5">
                     <div>
                         <h1>About us</h1>
                         <p>UBAF Dummies Agency Center is a club that was made by two clubs with the same objective. Remove boredom entirely. The two clubs now will work together to have some fun. There are tons of things that had happened to our website and there are tons more in the future.
                         </p>
                     </div>
-                        <img src="./img/UBAF.png" alt="" width="150px" height="150px" class="rounded-2">
+                    <img src="./img/UBAF.png" alt="" width="150px" height="150px" class="rounded-2">
                 </div>
-            </div>
-            <div class="card p-4 mt-3">
-                <h2>Our Activities</h2>
+                <h2 class="mt-3">Our Activities</h2>
                 <div class="mt-3 d-flex justify-content-between">
                     <div class="card in-card activity-card">
                         <h3>Game On Often Night <span class="badge badge-goon">GOON</span></h3>
@@ -93,9 +107,7 @@
                         <p>Create anything your heart desires and it is even better you made it for GOON.</p>
                     </div>
                 </div>
-            </div>
-            <div class="card p-4 mt-3">
-                <h2>History in UBAF</h2>
+                <h2 class="mt-3">History of UBAF</h2>
                 <div class="mt-3 d-flex justify-content-between">
                     <div class="card in-card history-card">
                         <h3>The creation of UBAF</h3>
